@@ -73,15 +73,15 @@ def failure_callback(context):
     server = smtplib.SMTP("smtp.gmail.com", 587, timeout=10)
     server.starttls()
     print("TLS OK")
-    server.login("terryargyadiva@gmail.com", "hmkg jlpf jood fzrh")
+    server.login("user_airflow@gmail.com", "asda asdw wiqw qweh")
 
     dag_id = context.get("dag").dag_id
     task_id = context.get("task_instance").task_id
     exec_date = context.get("execution_date")
     exception = context.get("exception")
 
-    sender = 'terryargyadiva@gmail.com'
-    receiver = 'argyadiva@gmail.com'
+    sender = 'user_airflow@gmail.com'
+    receiver = 'user_2@gmail.com'
     subject = f"[ALERT] Airflow Task Failed - {dag_id}.{task_id}"
     body = f"""
     Airflow Alert
@@ -91,8 +91,8 @@ def failure_callback(context):
     Error: {exception}
     """
     server.sendmail(
-        from_addr='terryargyadiva@gmail.com', 
-        to_addrs='argyadiva@gmail.com', 
+        from_addr='user_airflow@gmail.com', 
+        to_addrs='user_2@gmail.com', 
         msg=body)
     server.quit()
 
