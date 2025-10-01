@@ -24,54 +24,40 @@ Fokus utama ada pada penggunaan **Great Expectations (GE)** untuk observabilitas
 Buka dan jalankan notebook berikut:
 
 `notebooks/demo_data_validasi.ipynb`
+
 Notebook ini berisi contoh dasar penggunaan Great Expectations untuk validasi data.
 
 ### 2. Demo Great Expectations di Data Pipeline (Airflow)
-Build Docker Image:
+1. Jalankan docker build untuk membuat docker image: `docker build -t airflow-gx .`
 
-bash
-Copy code
-docker build -t airflow-gx .
-Jalankan Docker Compose:
+2. Kemudian jalankan Docker Compose untuk mengaktifkan airflow: `docker compose -f airflow.yaml up`
 
-bash
-Copy code
-docker compose -f airflow.yaml up
-Akses Airflow Web UI di browser:
+3. Akses Airflow Web UI di browser: http://localhost:8080
 
-arduino
-Copy code
-http://localhost:8080
-Jalankan data pipeline:
+4. Jalankan data pipeline: `simulasi data observasi`
 
-kotlin
-Copy code
-simulasi data observasi
-Buka Great Expectations Data Docs untuk melihat hasil validasi:
+5. Buka Great Expectations Data Docs untuk melihat hasil validasi:
+`python notebooks/activate_gx_docs.py`
+6. Pelajari Airflow Email Alert
+    * Pahami konsep on_failure_callback pada DAG/task di Airflow.
+    * Callback ini bisa dipakai untuk mengirim email otomatis ketika task gagal.
 
-bash
-Copy code
-python notebooks/activate_gx_docs.py
-3. Pelajari Airflow Email Alert
-Pahami konsep on_failure_callback pada DAG/task di Airflow.
-Callback ini bisa dipakai untuk mengirim email otomatis ketika task gagal.
+7. Demo Airflow Email Alert
+    * Edit pipeline `demo email alert` → ubah alamat email tujuan di dalam script.
 
-4. Demo Airflow Email Alert
-Edit pipeline demo email alert → ubah alamat email tujuan di dalam script.
+    * Jalankan pipeline tersebut di Airflow.
 
-Jalankan pipeline tersebut di Airflow.
-
-Jika task gagal → cek inbox email, notifikasi otomatis akan masuk.
+    * Jika task gagal → cek inbox email, notifikasi otomatis akan masuk.
 
 🎯 Learning Outcome
 Setelah menyelesaikan materi ini, peserta akan mampu:
 
-Memahami perbedaan antara monitoring pipeline vs monitoring data.
+* Memahami perbedaan antara monitoring pipeline vs monitoring data.
 
-Menggunakan Great Expectations untuk validasi data otomatis.
+* Menggunakan Great Expectations untuk validasi data otomatis.
 
-Menjalankan pipeline observasi data di Airflow dengan Docker.
+* Menjalankan pipeline observasi data di Airflow dengan Docker.
 
-Mengaktifkan Airflow Email Alert sebagai sistem monitoring pipeline.
+* Mengaktifkan Airflow Email Alert sebagai sistem monitoring pipeline.
 
 ✨ Dengan ini, kita tidak hanya tahu bahwa pipeline berjalan, tapi juga yakin bahwa data yang diproses benar dan terpantau.
