@@ -14,7 +14,7 @@ default_args = {
 }
 
 
-with DAG('coin_scrapper2',
+with DAG('Data_Pipeline_1',
          default_args=default_args,
          schedule_interval='*/5 * * * *',
          catchup=False,

@@ -52,3 +52,9 @@ docs/_build/
 
 # Python Cache
 *.pyc
+
+# GX
+data/gx/
+
+# Logs
+logs

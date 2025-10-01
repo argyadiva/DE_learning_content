@@ -14,7 +14,7 @@ default_args = {
 }
 
 
-with DAG('rmt_005_crypto_etl',
+with DAG('Data_Pipeline_2',
          default_args=default_args,
          schedule_interval='*/5 * * * *',
          catchup=False,
