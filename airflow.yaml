@@ -1,6 +1,6 @@
 x-common:
   &common
-  image: airflow-spark
+  image: airflow-gx
   user: "${AIRFLOW_UID}:0"
   env_file: 
     - .env
