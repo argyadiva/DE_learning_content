@@ -11,5 +11,5 @@ DB_CONFIG = {
 }
 engine = create_engine(f"postgresql://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}", connect_args={'sslmode': "require"})
 
-df = pd.read_csv('/opt/airflow/data/transform_result_crypto_pipeline.csv')
-df.to_sql(name='crypto_price', con=engine, if_exists="append", index=False)
+df = pd.read_excel('/opt/airflow/data/Laporan Harga Rumah per Lokasi di Sekitar Yogyakarta.xlsx')
+df.to_sql(name='summary_harga_rumah_yogyakarta', con=engine, if_exists="append", index=False)

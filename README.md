@@ -23,7 +23,7 @@ Fokus utama ada pada penggunaan **Great Expectations (GE)** untuk observabilitas
 ### 1. Pelajari Great Expectations di Notebook
 Buka dan jalankan notebook berikut:
 
-`notebooks/demo_data_validasi.ipynb`
+`notebooks/part5_demo_data_validasi.ipynb`
 
 Notebook ini berisi contoh dasar penggunaan Great Expectations untuk validasi data.
 
@@ -37,7 +37,7 @@ Notebook ini berisi contoh dasar penggunaan Great Expectations untuk validasi da
 4. Jalankan data pipeline: `simulasi data observasi`
 
 5. Buka Great Expectations Data Docs untuk melihat hasil validasi:
-`python notebooks/activate_gx_docs.py`
+`python notebooks/part5_activate_gx_docs.py`
 6. Pelajari Airflow Email Alert
     * Pahami konsep on_failure_callback pada DAG/task di Airflow.
     * Callback ini bisa dipakai untuk mengirim email otomatis ketika task gagal.
