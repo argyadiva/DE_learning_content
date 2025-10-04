@@ -1,0 +1,11 @@
+pegawai_id,nama,jabatan,unit,gaji,tanggal_masuk
+1,Kartika Riyanti,Engineer,Pembangkit,13005009,2015-01-01
+2,"Mala Saputra, S.Kom",Technician,Pembangkit,11091025,2016-01-01
+3,Ajeng Sihotang,Manager,Pembangkit,13363610,2016-12-31
+4,"Dt. Laksana Sitompul, S.Gz",Staff,Pembangkit,17100510,2017-12-31
+5,Fitria Agustina,Manager,Distribusi,5726645,2018-12-31
+6,Ismail Andriani,Staff,Pembangkit,14440551,2019-12-31
+7,"drg. Kayla Mandasari, S.E.I",Engineer,Pembangkit,15333521,2020-12-30
+8,"Upik Prastuti, S.E.I",Staff,Transmisi,8040595,2021-12-30
+9,"Kasiyah Pratama, S.Farm",Technician,Pembangkit,13787935,2022-12-30
+10,"Nyana Agustina, M.Farm",Staff,Distribusi,6456153,2023-12-30

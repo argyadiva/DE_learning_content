@@ -1,0 +1,100 @@
+
+version: 2
+
+models:
+  - name: my_first_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: my_second_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+          
+  - name: pegawai_clean
+    description: >
+      Model hasil pembersihan data pegawai PLN, memastikan format nama konsisten dan tanggal masuk bertipe date.
+    columns:
+      - name: pegawai_id
+        description: ID unik pegawai
+      - name: nama
+        description: Nama pegawai dalam huruf kapital
+      - name: jabatan
+        description: Jabatan pegawai
+      - name: unit
+        description: Unit kerja pegawai
+      - name: gaji
+        description: Gaji bulanan pegawai
+      - name: tanggal_masuk
+        description: Tanggal mulai kerja pegawai di PLN
+
+  - name: gaji_summary
+    description: >
+      Ringkasan rata-rata, gaji minimum, gaji maksimum, dan jumlah pegawai berdasarkan unit dan jabatan.
+    columns:
+      - name: unit
+        description: Unit kerja
+      - name: jabatan
+        description: Jabatan pegawai
+      - name: avg_gaji
+        description: Rata-rata gaji pegawai pada kombinasi unit dan jabatan
+      - name: min_gaji
+        description: Gaji terendah pada kombinasi unit dan jabatan
+      - name: max_gaji
+        description: Gaji tertinggi pada kombinasi unit dan jabatan
+      - name: jumlah_pegawai
+        description: Jumlah pegawai pada kombinasi unit dan jabatan
+
+  - name: pegawai_gaji_mart
+    description: >
+      Datamart final untuk analisis gaji pegawai PLN. Menggabungkan data pegawai dengan ringkasan gaji
+      sehingga bisa langsung digunakan untuk dashboard HR dan monitoring distribusi gaji.
+    columns:
+      - name: pegawai_id
+        description: ID unik pegawai
+      - name: nama
+        description: Nama pegawai
+      - name: jabatan
+        description: Jabatan pegawai
+      - name: unit
+        description: Unit kerja pegawai
+      - name: gaji
+        description: Gaji bulanan pegawai
+      - name: avg_gaji
+        description: Rata-rata gaji sesuai unit & jabatan
+      - name: min_gaji
+        description: Gaji terendah sesuai unit & jabatan
+      - name: max_gaji
+        description: Gaji tertinggi sesuai unit & jabatan
+      - name: jumlah_pegawai
+        description: Jumlah pegawai dalam unit & jabatan tersebut
+      - name: kategori_gaji
+        description: Indikator apakah gaji pegawai di atas atau di bawah rata-rata
+
+
+seeds:
+  - name: pegawai_pln
+    description: >
+      Dataset awal pegawai PLN yang berisi informasi dasar seperti nama, jabatan, unit kerja, gaji, dan tanggal masuk.
+    columns:
+      - name: pegawai_id
+        description: ID unik pegawai PLN
+      - name: nama
+        description: Nama lengkap pegawai PLN
+      - name: jabatan
+        description: Jabatan resmi pegawai di PLN (Engineer, Manager, Staff, Technician)
+      - name: unit
+        description: Unit kerja pegawai (Distribusi, Transmisi, Pembangkit)
+      - name: gaji
+        description: Gaji bulanan pegawai dalam Rupiah
+      - name: tanggal_masuk
+        description: Tanggal pertama kali pegawai bergabung di PLN
